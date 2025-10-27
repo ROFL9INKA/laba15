@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Юридические услуги - Закон и Право</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-balance-scale"></i>
+                    <span>Закон и Право</span>
+                </div>
+                <nav class="nav">
+                    <a href="#home" class="nav-link active">Главная</a>
+                    <a href="#services" class="nav-link">Услуги</a>
+                    <a href="#specialists" class="nav-link">Специалисты</a>
+                    <a href="#reviews" class="nav-link">Отзывы</a>
+                    <a href="#contact" class="nav-link">Контакты</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn btn-outline" onclick="showLoginModal()">Войти</button>
+                    <button class="btn btn-primary" onclick="showRegisterModal()">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Ваша надежная защита в юридических вопросах</h1>
+                        <p>Профессиональные юристы готовы помочь вам 24/7. Начните сейчас: опишите ситуацию, и мы подберем решение.</p>
+                        <div class="hero-stats">
+                            <div class="stat">
+                                <span class="stat-number">20+</span>
+                                <span class="stat-label">Профессиональных юристов</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">1000+</span>
+                                <span class="stat-label">Успешных дел</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">95%</span>
+                                <span class="stat-label">Выигранных дел</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-large" onclick="showProblemModal()">
+                            <i class="fas fa-comment-dots"></i>
+                            Опишите проблему
+                        </button>
+                    </div>
+                    <div class="hero-image">
+                        <div class="lawyer-illustration">
+                            <i class="fas fa-user-tie"></i>
+                            <div class="scales">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services">
+            <div class="container">
+                <h2 class="section-title">Наши услуги</h2>
+                <div class="services-grid">
+                    <div class="service-card" onclick="showServiceDetails('standard')">
+                        <div class="service-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <h3>Стандарт</h3>
+                        <p>Базовые юридические консультации и помощь в простых вопросах</p>
+                        <div class="service-price">от 50 BYN</div>
+                        <div class="service-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <div class="service-card" onclick="showServiceDetails('premium')">
+                        <div class="service-icon">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                        <h3>Регистрация и отзывы</h3>
+                        <p>Полный пакет услуг с регистрацией и системой отзывов</p>
+                        <div class="service-price">от 150 BYN</div>
+                        <div class="service-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <div class="service-card" onclick="showServiceDetails('about')">
+                        <div class="service-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h3>О нас</h3>
+                        <p>Узнайте больше о нашей команде и принципах работы</p>
+                        <div class="service-price">Бесплатно</div>
+                        <div class="service-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Specialists Section -->
+        <section id="specialists" class="specialists">
+            <div class="container">
+                <h2 class="section-title">Наши специалисты</h2>
+                <div class="specialists-grid">
+                    <div class="specialist-card">
+                        <div class="specialist-info">
+                            <h3>Специалист 1</h3>
+                            <div class="specialist-phone">+375 29 123 45 67</div>
+                            <p>Эксперт по гражданскому, корпоративному, семейному, трудовому праву. Опыт работы более 10 лет.</p>
+                        </div>
+                        <div class="specialist-actions">
+                            <button class="btn btn-primary" onclick="callSpecialist('+375291234567')">
+                                <i class="fas fa-phone"></i>
+                                Позвонить
+                            </button>
+                            <button class="btn btn-outline" onclick="orderCall('specialist1')">
+                                <i class="fas fa-phone-alt"></i>
+                                Заказать звонок
+                            </button>
+                        </div>
+                    </div>
+                    <div class="specialist-card">
+                        <div class="specialist-info">
+                            <h3>Специалист 2</h3>
+                            <div class="specialist-phone">+375 29 234 56 78</div>
+                            <p>Специалист по уголовному, административному, налоговому праву. Более 8 лет практики.</p>
+                        </div>
+                        <div class="specialist-actions">
+                            <button class="btn btn-primary" onclick="callSpecialist('+375292345678')">
+                                <i class="fas fa-phone"></i>
+                                Позвонить
+                            </button>
+                            <button class="btn btn-outline" onclick="orderCall('specialist2')">
+                                <i class="fas fa-phone-alt"></i>
+                                Заказать звонок
+                            </button>
+                        </div>
+                    </div>
+                    <div class="specialist-card">
+                        <div class="specialist-info">
+                            <h3>Специалист 3</h3>
+                            <div class="specialist-phone">+375 29 345 67 89</div>
+                            <p>Консультант по недвижимости, наследственному праву, банкротству. Опыт 12 лет.</p>
+                        </div>
+                        <div class="specialist-actions">
+                            <button class="btn btn-primary" onclick="callSpecialist('+375293456789')">
+                                <i class="fas fa-phone"></i>
+                                Позвонить
+                            </button>
+                            <button class="btn btn-outline" onclick="orderCall('specialist3')">
+                                <i class="fas fa-phone-alt"></i>
+                                Заказать звонок
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews" class="reviews">
+            <div class="container">
+                <h2 class="section-title">Отзывы клиентов</h2>
+                <div class="reviews-slider">
+                    <div class="reviews-container">
+                        <div class="review-card active">
+                            <div class="review-header">
+                                <div class="reviewer-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="reviewer-info">
+                                    <h4>Дмитрий С.</h4>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="review-text">Отличная работа! Помогли решить сложный вопрос с недвижимостью. Профессиональный подход и быстрый результат.</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="reviewer-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="reviewer-info">
+                                    <h4>Анна М.</h4>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="review-text">Очень довольна консультацией. Юрист объяснил все доступно и помог составить необходимые документы.</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="reviewer-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="reviewer-info">
+                                    <h4>Сергей К.</h4>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="review-text">Быстро и качественно решили трудовой спор. Рекомендую всем, кто столкнулся с подобными проблемами.</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="reviewer-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="reviewer-info">
+                                    <h4>Елена В.</h4>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="review-text">Помогли с семейным правом. Очень благодарна за профессиональный подход и понимание ситуации.</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="reviewer-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="reviewer-info">
+                                    <h4>Александр П.</h4>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="review-text">Отличные специалисты! Помогли с корпоративными вопросами. Быстро, качественно, профессионально.</p>
+                        </div>
+                    </div>
+                    <div class="slider-navigation">
+                        <button class="slider-btn prev-btn" onclick="changeSlide(-1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="slider-dots">
+                            <span class="dot active" onclick="currentSlide(1)"></span>
+                            <span class="dot" onclick="currentSlide(2)"></span>
+                            <span class="dot" onclick="currentSlide(3)"></span>
+                            <span class="dot" onclick="currentSlide(4)"></span>
+                            <span class="dot" onclick="currentSlide(5)"></span>
+                        </div>
+                        <button class="slider-btn next-btn" onclick="changeSlide(1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="reviews-actions">
+                    <button class="btn btn-primary" onclick="showReviewModal()">
+                        <i class="fas fa-pen"></i>
+                        Оставить отзыв
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section id="contact" class="map-section">
+            <div class="container">
+                <h2 class="section-title">Наши офисы</h2>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Интерактивная карта с нашими офисами</p>
+                        <div class="office-cards">
+                            <div class="office-card" onclick="showOfficeDetails('main')">
+                                <h4>Главный офис</h4>
+                                <p>г. Минск, пр. Независимости, 95</p>
+                                <div class="office-rating">
+                                    <span>Рейтинг: 4.8/5</span>
+                                </div>
+                                <button class="btn btn-primary btn-small">Подробнее</button>
+                            </div>
+                            <div class="office-card" onclick="showOfficeDetails('branch')">
+                                <h4>Филиал</h4>
+                                <p>г. Гомель, ул. Советская, 42</p>
+                                <div class="office-rating">
+                                    <span>Рейтинг: 4.6/5</span>
+                                </div>
+                                <button class="btn btn-primary btn-small">Подробнее</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Вход в систему</h3>
+                <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Пароль</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Войти</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Регистрация</h3>
+                <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Имя</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Пароль</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Телефон</label>
+                        <input type="tel" id="registerPhone" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Problem Description Modal -->
+    <div id="problemModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Опишите свою проблему детальнее</h3>
+                <button class="modal-close" onclick="closeModal('problemModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="problemForm">
+                    <div class="form-group">
+                        <label for="problemCategory">Категория проблемы</label>
+                        <select id="problemCategory" required>
+                            <option value="">Выберите категорию</option>
+                            <option value="civil">Гражданское право</option>
+                            <option value="criminal">Уголовное право</option>
+                            <option value="family">Семейное право</option>
+                            <option value="labor">Трудовое право</option>
+                            <option value="corporate">Корпоративное право</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="problemDescription">Описание проблемы</label>
+                        <textarea id="problemDescription" rows="8" placeholder="Опишите вашу ситуацию максимально подробно..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="problemUrgency">Срочность</label>
+                        <select id="problemUrgency" required>
+                            <option value="low">Не срочно</option>
+                            <option value="medium">Средняя срочность</option>
+                            <option value="high">Срочно</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-paper-plane"></i>
+                        Отправить заявку
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Оставить отзыв</h3>
+                <button class="modal-close" onclick="closeModal('reviewModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="reviewName">Ваше имя</label>
+                        <input type="text" id="reviewName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewRating">Оценка</label>
+                        <div class="rating-input">
+                            <input type="radio" id="star5" name="rating" value="5">
+                            <label for="star5"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star1" name="rating" value="1">
+                            <label for="star1"><i class="fas fa-star"></i></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewText">Текст отзыва</label>
+                        <textarea id="reviewText" rows="4" placeholder="Поделитесь своим опытом..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Отправить отзыв</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Закон и Право</h4>
+                    <p>Решаем сложное - просто!</p>
+                    <div class="footer-stats">
+                        <span>20+ юристов</span>
+                        <span>1000+ дел</span>
+                        <span>95% успеха</span>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p><i class="fas fa-phone"></i> +375 29 123 45 67</p>
+                    <p><i class="fas fa-envelope"></i> info@zakon-pravo.by</p>
+                    <p><i class="fas fa-map-marker-alt"></i> г. Минск, пр. Независимости, 95</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Услуги</h4>
+                    <ul>
+                        <li><a href="#services">Консультации</a></li>
+                        <li><a href="#specialists">Специалисты</a></li>
+                        <li><a href="#reviews">Отзывы</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Социальные сети</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Закон и Право. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
